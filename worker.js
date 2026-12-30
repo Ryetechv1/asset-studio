@@ -1,6 +1,6 @@
 // The unlisted link grants a single open tab access. Never persist the key,
 // plaintext responses or a list of assets in Cache Storage.
-const scope=self.registration.scope, catalog='e139f1735da56e146926c9ac7b3818fc.bin';
+const scope=self.registration.scope, catalog='3f11f5330dbc42b4c58b440df43f5078.bin';
 const sessions=new Map(),pending=new Map();
 const text=new TextEncoder();
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
@@ -56,7 +56,7 @@ async function asset(request,id,name){
   if(name.endsWith('/'))name+='index.html';
   if(!Object.hasOwn(items,name))return new Response('Asset not included in this build.',{status:404});
   const [file,gzip]=items[name];
-  const type=name.endsWith('/sheet')?'image/png':name.startsWith('api/')?'application/json':mime[name.split('.').at(-1)]||'application/octet-stream';
+  const type=name.endsWith('/sheet')?'image/webp':name.startsWith('api/')?'application/json':mime[name.split('.').at(-1)]||'application/octet-stream';
   const headers={'Content-Type':type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'};
   if(type.startsWith('text/html')){
    headers['Content-Security-Policy']="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; object-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'";
