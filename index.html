@@ -76,6 +76,15 @@ async function openLibrary(){
    if(!viewer.contentDocument?.querySelector('script[src$="phone-runtime.js"]'))throw Error();
    viewer.hidden=false;document.querySelector('main').hidden=true;
   }catch{
+   // A returning tab can still be controlled by the previous catalogue
+   // while the new worker installs. Retry the private route exactly once.
+   if(route==='ink'&&!new URLSearchParams(location.search).has('refresh')){
+    const target=new URL(location.href);
+    target.searchParams.set('refresh','1');
+    statusLine.textContent='Updating the study library…';
+    setTimeout(()=>location.replace(target.href),1450);
+    return;
+   }
    statusLine.textContent='The viewer could not load this study. Reopen the library.';retry.hidden=false;
   }
  };
