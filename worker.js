@@ -1,6 +1,6 @@
 // The unlisted link grants a single open tab access. Never persist the key,
 // plaintext responses or a list of assets in Cache Storage.
-const scope=self.registration.scope, catalog='9eb0df5f9ab50db3a7bda772f83f0f53.bin';
+const scope=self.registration.scope, catalog='7c2b9ac7e3d590dea159fd84f503a8a3.bin';
 const sessions=new Map(),pending=new Map();
 const text=new TextEncoder();
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));

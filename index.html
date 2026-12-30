@@ -22,6 +22,7 @@ iframe[hidden]{display:block!important;visibility:hidden}
 <svg viewBox="0 0 80 80" fill="none" stroke="#b7f5bb" stroke-width="1.4"><path d="M40 3 73 22 73 58 40 77 7 58 7 22Z M7 22 40 41 73 22M40 41V77"/><path stroke="#64b79b" d="M7 58 40 39 73 58M40 3V39" stroke-dasharray="3 4"/><path d="M20 30Q27 24 40 22Q56 24 60 30Q53 38 40 41Q24 36 20 30Z" fill="#0d211b"/><path d="M40 23Q51 32 40 39Q29 31 40 23Z" fill="#cdfccd"/></svg>
 <small>AZEROTH &nbsp; / &nbsp; WORKSPACE</small><h1>Asset Studio</h1>
 <p role="status" id="status">Open the full private link to load the library on this device.</p>
+<form hidden id="unlock"><input type="password" id="access" aria-label="Private Asset Studio link" autocomplete="off" placeholder="Your private Studio link" style="width:min(85vw,330px);font-size:16px;padding:10px"><button type="submit">Open Ink Studies</button></form>
 <button hidden id="retry">Try again</button></main>
 <iframe hidden title="Asset Studio library" allow="fullscreen" allowfullscreen></iframe>
 <script>
@@ -31,7 +32,21 @@ const [password,route,actor]=location.hash.slice(1).split('/');
 const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
 const base=new URL('./',location.href);
 const study='studio/cemetery-shade.html?study=stal';
-const sections={stal:study,wrap:study+'&wrap=1',looks:study+'&styles=13-18',finishes:study+'&styles=07-12'};
+const sections={ink:'studio/ink-studies.html',stal:study,wrap:study+'&wrap=1',looks:study+'&styles=13-18',finishes:study+'&styles=07-12'};
+if(!password&&new URLSearchParams(location.search).get('study')==='ink'){
+ document.querySelector('h1').textContent='Ink Studies';
+ statusLine.textContent='Paste your existing private Asset Studio link. It stays in this tab.';
+ const form=document.querySelector('#unlock');
+ form.hidden=false;
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const input=document.querySelector('#access');
+  const value=input.value.trim().split('#').pop().split('/')[0];
+  input.value='';
+  if(!/^[\w-]{43}$/.test(value)){statusLine.textContent='Check the full link and try again.';return}
+  location.replace(base.href+'#'+value+'/ink');
+ };
+}
 const picked=['stalkoblin','stalizalfos','stalmoblin','stalnox'].includes(actor)?'&actor='+actor:'';
 async function openLibrary(){
  if(!('serviceWorker' in navigator)||!crypto.subtle||!window.DecompressionStream)throw Error('Open this link in a recent version of Safari or Chrome with website data enabled.');
